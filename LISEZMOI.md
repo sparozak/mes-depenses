@@ -4,7 +4,7 @@ Application de suivi des dépenses au quotidien, en FCFA, organisée par **péri
 
 - **Installable** sur téléphone et ordinateur (PWA) et **utilisable sans internet**.
 - **Base locale** (IndexedDB) sur chaque appareil, **synchronisée** avec une base PostgreSQL hébergée chez **Supabase**.
-- Connexion par **code reçu par e-mail**, sans mot de passe. Chaque personne ne voit que ses propres données, ce que la base garantit elle-même (Row Level Security).
+- Connexion par **e-mail et mot de passe** (compatible avec l'app installée sur iPhone). Chaque personne ne voit que ses propres données, ce que la base garantit elle-même (Row Level Security).
 
 ## Fonctions
 
@@ -42,8 +42,7 @@ Sans configuration Supabase, l'app fonctionne en **mode local** : les données r
 1. Créez un compte sur https://supabase.com, puis un projet. Choisissez par exemple la région Europe (Paris ou Francfort).
 2. Dans **SQL Editor**, collez le contenu de `supabase/schema.sql` puis cliquez sur **Run**.
 3. Dans **Authentication > URL Configuration**, mettez l'adresse du site comme *Site URL*, par exemple `https://mes-depenses.vercel.app`.
-4. Dans **Authentication > Emails > Templates**, modifiez les modèles **Magic Link** et **Confirm signup** pour qu'ils affichent le code, par exemple : `<p>Votre code : <strong>{{ .Token }}</strong></p>`. Ce code est indispensable sur iPhone : l'app installée sur l'écran d'accueil ne partage pas sa connexion avec Safari, où s'ouvrirait le lien.
-5. Dans **Project Settings > API**, copiez la *Project URL* et la clé *anon public*.
+4. Dans **Project Settings > API**, copiez la *Project URL* et la clé *anon public*.
 
 ### 2. Héberger le site sur Vercel
 
